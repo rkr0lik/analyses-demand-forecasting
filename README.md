@@ -1,6 +1,6 @@
 # Prognoza dziennej sprzedaży na 28 dni
 
-## O co chodzi
+## Wprowadzenie
 
 Sieć ma 5 sklepów i 20 produktów. Chcemy przewidzieć, ile sztuk sprzeda **łącznie każdego dnia** (kolumna `Units Sold`)
 przez następne 4 tygodnie, czyli 28 dni.

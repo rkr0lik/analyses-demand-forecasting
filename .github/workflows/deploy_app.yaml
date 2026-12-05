@@ -2,10 +2,9 @@
 
 name: deploy app
 
-# Tylko ręcznie: Actions → deploy app → Run workflow
+
 on:
   workflow_dispatch:
-
 
 concurrency:
   group: deploy-app
@@ -17,7 +16,7 @@ permissions:
 env:
   IMAGE: forecast-app
   CONTAINER: forecast-app
-  APP_PORT: "80" # sam numer portu na serwerze (bez ":8501"); ten sam trzeba wskazać przy subdomenie w panelu Mikrusa
+  APP_PORT: "80"
 
 jobs:
   deploy:
