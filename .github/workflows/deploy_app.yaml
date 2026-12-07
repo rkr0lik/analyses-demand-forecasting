@@ -1,4 +1,4 @@
-# Wdrożenie aplikacji Streamlit na serwer (Mikrus) przez SSH.
+# Wdrożenie aplikacji Streamlit na serwer przez SSH.
 
 name: deploy app
 
@@ -58,7 +58,7 @@ jobs:
           ssh deploy "IMAGE=$IMAGE TAG=${GITHUB_SHA::7} CONTAINER=$CONTAINER APP_PORT=$APP_PORT bash -s" <<'EOF'
           set -euo pipefail
           docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
-          # System plików tylko do odczytu, bez capabilities i bez możliwości podniesienia uprawnień.
+          
           docker run -d \
             --name "$CONTAINER" \
             --restart unless-stopped \
@@ -70,7 +70,7 @@ jobs:
             --security-opt no-new-privileges:true \
             "$IMAGE:latest"
 
-          # Czekamy na HEALTHCHECK z Dockerfile (maks. ok. 2 min).
+          # Sprawdzenie HEALTHCHECK z Dockerfile (maks. ok. 2 min).
           for _ in $(seq 1 40); do
             status=$(docker inspect -f '{{.State.Health.Status}}' "$CONTAINER")
             [ "$status" = healthy ] && break
@@ -83,7 +83,7 @@ jobs:
             exit 1
           fi
 
-          # Kasujemy stare wersje obrazu, żeby nie zapełniły dysku.
+          # Kasowanie starego obrazu
           docker images "$IMAGE" --format '{{.Repository}}:{{.Tag}}' \
             | grep -v -e ":latest$" -e ":$TAG$" \
             | xargs -r docker rmi >/dev/null 2>&1 || true
